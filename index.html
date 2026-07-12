@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenTask | Premium Task Manager</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-decor">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+
+  <main class="app-container">
+    <!-- Header Dashboard -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-area">
+          <div class="logo-icon"><i class="fa-solid fa-square-check"></i></div>
+          <h1>ZenTask</h1>
+        </div>
+        <p class="greeting" id="greeting-text">Hello! Plan your day ahead.</p>
+      </div>
+      <div class="header-right">
+        <div class="date-display" id="current-date">July 12, 2026</div>
+      </div>
+    </header>
+
+    <!-- Stats Dashboard Widget -->
+    <section class="stats-card">
+      <div class="stats-info">
+        <div class="stat-item">
+          <span class="stat-num" id="completed-count">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="pending-count">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="completion-ratio">0%</span>
+          <span class="stat-label">Progress</span>
+        </div>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- Add Task Section -->
+    <section class="task-form-container">
+      <form id="task-form" autocomplete="off">
+        <div class="input-row">
+          <div class="input-wrapper">
+            <i class="fa-solid fa-pen-to-square input-icon"></i>
+            <input type="text" id="task-input" placeholder="What needs to be done?" required>
+          </div>
+        </div>
+
+        <div class="options-row">
+          <!-- Category Selector -->
+          <div class="select-wrapper">
+            <label for="task-category"><i class="fa-solid fa-tags"></i> Category</label>
+            <select id="task-category">
+              <option value="Personal">Personal</option>
+              <option value="Work" selected>Work</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Urgent">Urgent</option>
+              <option value="Health">Health</option>
+            </select>
+          </div>
+
+          <!-- Priority Selector -->
+          <div class="select-wrapper">
+            <label for="task-priority"><i class="fa-solid fa-circle-exclamation"></i> Priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+
+          <!-- Due Date Selector -->
+          <div class="select-wrapper">
+            <label for="task-due"><i class="fa-solid fa-calendar-days"></i> Due Date</label>
+            <input type="date" id="task-due">
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <span class="btn-text">Add Task</span>
+            <i class="fa-solid fa-plus btn-icon"></i>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filters and Search Toolbar -->
+    <section class="toolbar">
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search tasks...">
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <div class="sort-wrapper">
+        <select id="sort-select" title="Sort Tasks">
+          <option value="none">Sort: Custom</option>
+          <option value="due">Sort: Due Date</option>
+          <option value="priority">Sort: Priority</option>
+          <option value="alphabetical">Sort: A-Z</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Tasks List Container -->
+    <section class="task-list-section">
+      <ul id="task-list" class="task-list">
+        <!-- Javascript will inject list items here -->
+      </ul>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-illustration">
+          <i class="fa-solid fa-clipboard-list"></i>
+        </div>
+        <h3>No tasks found</h3>
+        <p>Add some tasks above or change your filters to get started!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Celebration Canvas for Completing Tasks -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
